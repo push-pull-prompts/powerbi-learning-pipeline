@@ -1,7 +1,9 @@
 /* Study group game layer.
    Everything lives in this browser's localStorage. No login, no server.
    XP:   step ticked 10 · side quest 25 · quiz answered right 20 · week completed 50
-   Streak: weeks in a row (Mon to Sun, IST) with at least one thing done. */
+   Streak: weeks in a row (Mon to Sun, IST) with at least one thing done.
+   Deadlines: XP only counts if earned before a week's deadline (lessons.js "due").
+   After the deadline the week is closed: done for everyone, practice only, no XP. */
 (function () {
   "use strict";
   var KEY = "qm-pbi-progress-v1";
@@ -55,14 +57,57 @@
     if (state.days.indexOf(t) === -1) state.days.push(t);
   }
 
+  // ---------- lessons + deadlines ----------
+  function lessons() { return window.QM_LESSONS || []; }
+  function lessonById(id) { return lessons().filter(function (l) { return l.id === id; })[0] || null; }
+  function lessonForKey(key) {
+    return lessons().filter(function (l) { return l.prefix && key.indexOf(l.prefix) === 0; })[0] || null;
+  }
+  function dueMs(l) { return Date.parse(l.due); }
+  function opensMs(l) { return l.opens ? Date.parse(l.opens) : 0; }
+  function isClosed(l) { return !!l && Date.now() > dueMs(l); }
+  // A tick counts if it was made before that week's deadline.
+  function earned(val, lesson) {
+    if (!val) return false;
+    if (!lesson) return true;
+    if (typeof val !== "number") return !isClosed(lesson); // old-style tick with no time
+    return val <= dueMs(lesson);
+  }
+  function stamp() { return Date.now(); }
+  var IST_FMT = { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit",
+                  hour12: true, timeZone: "Asia/Kolkata" };
+  function fmtIST(ms) {
+    try { return new Date(ms).toLocaleString("en-IN", IST_FMT).replace(/\bam\b/i, "AM").replace(/\bpm\b/i, "PM") + " IST"; }
+    catch (e) { return new Date(ms).toUTCString(); }
+  }
+  function timeLeft(ms) {
+    var m = Math.max(0, Math.floor((ms - Date.now()) / 60000));
+    var d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mm = m % 60;
+    if (d > 0) return d + "d " + h + "h left";
+    if (h > 0) return h + "h " + mm + "m left";
+    return mm + " min left. Hurry! 🏃";
+  }
+  function siteBase() {
+    try { return JSON.parse(document.getElementById("__config").textContent).base.replace(/\/$/, "") + "/"; }
+    catch (e) { return "/"; }
+  }
+  function pageLesson() {
+    var el = document.querySelector(".qm-lesson-bar[data-lesson], .qm-complete[data-lesson]");
+    return el ? lessonById(el.getAttribute("data-lesson")) : null;
+  }
+
   // ---------- scoring ----------
   function xp() {
     var total = 0;
     Object.keys(state.steps).forEach(function (k) {
-      if (state.steps[k]) total += k.indexOf("-side") > -1 ? XP.side : XP.step;
+      if (earned(state.steps[k], lessonForKey(k))) total += k.indexOf("-side") > -1 ? XP.side : XP.step;
     });
-    Object.keys(state.quizzes).forEach(function (k) { if (state.quizzes[k]) total += XP.quiz; });
-    Object.keys(state.lessons).forEach(function (k) { if (state.lessons[k]) total += XP.lesson; });
+    Object.keys(state.quizzes).forEach(function (k) {
+      if (earned(state.quizzes[k], lessonForKey(k))) total += XP.quiz;
+    });
+    Object.keys(state.lessons).forEach(function (k) {
+      if (earned(state.lessons[k], lessonById(k))) total += XP.lesson;
+    });
     return total;
   }
   function level(x) {
@@ -82,20 +127,22 @@
     while (weeks[cur]) { n++; cur = shiftWeek(cur, -1); }
     return { weeks: n, safe: activeThisWeek };
   }
-  function lessonsDone() {
-    var list = window.QM_LESSONS || [];
-    return list.filter(function (l) { return state.lessons[l.id]; }).length;
+  function lessonsDone() { // closed weeks count as done for everyone
+    return lessons().filter(function (l) { return isClosed(l) || earned(state.lessons[l.id], l); }).length;
+  }
+  function ownFinished() {
+    return lessons().filter(function (l) { return earned(state.lessons[l.id], l); }).length;
   }
   function counts() {
     var steps = 0, sides = 0, quizzes = 0;
     Object.keys(state.steps).forEach(function (k) {
-      if (state.steps[k]) { if (k.indexOf("-side") > -1) sides++; else steps++; }
+      if (earned(state.steps[k], lessonForKey(k))) { if (k.indexOf("-side") > -1) sides++; else steps++; }
     });
-    Object.keys(state.quizzes).forEach(function (k) { if (state.quizzes[k]) quizzes++; });
+    Object.keys(state.quizzes).forEach(function (k) { if (earned(state.quizzes[k], lessonForKey(k))) quizzes++; });
     return { steps: steps, sides: sides, quizzes: quizzes };
   }
   function badges() {
-    var c = counts(), s = streak(), done = lessonsDone(), x = xp();
+    var c = counts(), s = streak(), done = ownFinished(), x = xp();
     return [
       { icon: "👣", name: "First click", tip: "Tick your first step", got: c.steps >= 1 },
       { icon: "🧠", name: "Quiz whiz", tip: "Get 3 quiz questions right", got: c.quizzes >= 3 },
@@ -144,8 +191,10 @@
 
   // ---------- components ----------
   function initSteps(root) {
+    var closed = isClosed(pageLesson());
     root.querySelectorAll(".qm-step[data-id]").forEach(function (el) {
       if (el.querySelector(".qm-tick")) return;
+      if (closed) { el.classList.add("qm-step--practice"); return; }
       var side = el.classList.contains("qm-side");
       var id = el.getAttribute("data-id") + (side ? "-side" : "");
       var btn = document.createElement("button");
@@ -161,7 +210,8 @@
                   : "⬜ I did this <small>+" + XP.step + " XP</small>");
       }
       btn.addEventListener("click", function () {
-        state.steps[id] = !state.steps[id];
+        if (isClosed(pageLesson())) { toast("Deadline passed ⏰ practice only now"); return; }
+        state.steps[id] = state.steps[id] ? false : stamp();
         if (state.steps[id]) { logActivity(); award(side ? XP.side : XP.step, side ? "side quest" : "step done"); }
         save(state); paint(); refreshAll();
       });
@@ -190,8 +240,9 @@
         b.type = "button";
         b.addEventListener("click", function () {
           if (b.hasAttribute("data-correct")) {
+            if (isClosed(pageLesson())) { reveal(); toast("Correct! 🎯 (practice mode, no XP)"); return; }
             var first = !state.quizzes[id];
-            state.quizzes[id] = true;
+            if (first) state.quizzes[id] = stamp();
             logActivity(); save(state); reveal();
             if (first) award(XP.quiz, "correct answer");
             refreshAll();
@@ -202,7 +253,7 @@
           }
         });
       });
-      if (state.quizzes[id]) reveal();
+      if (state.quizzes[id] && !isClosed(pageLesson())) reveal();
     });
   }
 
@@ -214,13 +265,19 @@
 
   function initLessonBars(root) {
     root.querySelectorAll(".qm-lesson-bar[data-lesson]").forEach(function (bar) {
+      var lid = bar.getAttribute("data-lesson"), l = lessonById(lid);
+      if (isClosed(l)) {
+        bar.classList.add("qm-lesson-bar--closed");
+        bar.innerHTML = '<div class="qm-bar-label"><span>✅ <strong>This week is closed</strong> and counts as done for everyone.</span>' +
+          "<span>Practice freely. No XP here.</span></div>";
+        return;
+      }
       var ids = lessonStepIds(document);
       var done = ids.filter(function (i) { return state.steps[i]; }).length;
       var pct = ids.length ? Math.round((done / ids.length) * 100) : 0;
-      var lid = bar.getAttribute("data-lesson");
       bar.innerHTML =
-        '<div class="qm-bar-label"><span>Your progress this week</span><strong>' + done + " / " + ids.length +
-        " steps" + (state.lessons[lid] ? " · 🏁 completed" : "") + "</strong></div>" +
+        '<div class="qm-bar-label"><span>Your progress this week' + (l ? " · ⏳ " + timeLeft(dueMs(l)) : "") +
+        "</span><strong>" + done + " / " + ids.length + " steps" + (state.lessons[lid] ? " · 🏁 completed" : "") + "</strong></div>" +
         '<div class="qm-bar"><div class="qm-bar-fill" style="width:' + pct + '%"></div></div>';
     });
   }
@@ -229,6 +286,11 @@
     root.querySelectorAll(".qm-complete[data-lesson]").forEach(function (box) {
       var id = box.getAttribute("data-lesson");
       function paint() {
+        if (isClosed(lessonById(id))) {
+          box.innerHTML = '<p class="qm-complete-msg">✅ This week is closed and already counts as complete for everyone. ' +
+            "Keep an eye on Discord for the next challenge!</p>";
+          return;
+        }
         var on = !!state.lessons[id];
         box.innerHTML = on
           ? '<p class="qm-complete-msg">🏁 You finished this week. Absolute legend.</p>' +
@@ -236,7 +298,8 @@
           : '<p class="qm-complete-msg">Posted your screenshot in Discord? Claim your finish line.</p>' +
             '<button type="button" class="qm-btn">🏁 Mark this week complete <small>+' + XP.lesson + " XP</small></button>";
         box.querySelector("button").addEventListener("click", function () {
-          state.lessons[id] = !state.lessons[id];
+          if (isClosed(lessonById(id))) { paint(); return; }
+          state.lessons[id] = state.lessons[id] ? false : stamp();
           if (state.lessons[id]) { logActivity(); award(XP.lesson, "week complete"); confetti(); }
           save(state); paint(); refreshAll();
         });
@@ -247,10 +310,43 @@
 
   function initStatus(root) {
     root.querySelectorAll(".qm-status[data-lesson]").forEach(function (el) {
-      var on = !!state.lessons[el.getAttribute("data-lesson")];
-      el.textContent = on ? "🏁 Done" : "⏳ Not yet";
-      el.classList.toggle("qm-status--done", on);
+      var l = lessonById(el.getAttribute("data-lesson"));
+      var mine = l && earned(state.lessons[l.id], l), closed = isClosed(l);
+      el.textContent = mine ? "🏁 Done" : (closed ? "✅ Closed" : "⏳ Not yet");
+      el.classList.toggle("qm-status--done", !!(mine || closed));
     });
+  }
+
+  function initDue(root) {
+    root.querySelectorAll(".qm-due[data-lesson]").forEach(function (el) {
+      var l = lessonById(el.getAttribute("data-lesson"));
+      if (!l) return;
+      el.textContent = isClosed(l)
+        ? "🔒 Closed " + fmtIST(dueMs(l))
+        : "⏳ Due " + fmtIST(dueMs(l)) + " · " + timeLeft(dueMs(l));
+    });
+  }
+
+  function initCurrent(root) {
+    var el = root.querySelector("#qm-current");
+    if (!el) return;
+    var now = Date.now();
+    var started = lessons().filter(function (l) { return opensMs(l) <= now; });
+    var open = started.filter(function (l) { return !isClosed(l); });
+    var latest = open[open.length - 1];
+    if (latest) {
+      var mine = earned(state.lessons[latest.id], latest);
+      el.innerHTML = '<a class="qm-current" href="' + siteBase() + latest.page + '">' +
+        '<span class="qm-tile-k">Live now</span>' +
+        '<span class="qm-tile-v">' + latest.title + "</span>" +
+        '<span class="qm-current-due">⏳ Due ' + fmtIST(dueMs(latest)) + " · <strong>" + timeLeft(dueMs(latest)) + "</strong></span>" +
+        '<span class="qm-btn">' + (mine ? "🏁 Done! Have another look" : "Start the challenge →") + "</span></a>";
+    } else {
+      var last = started[started.length - 1];
+      el.innerHTML = '<div class="qm-current qm-current--idle"><span class="qm-tile-v">Next challenge is cooking 🍳</span>' +
+        "<span>Watch Discord for the drop. Meanwhile, " +
+        (last ? '<a href="' + siteBase() + last.page + '">practice the last one</a>' : "stretch your fingers") + ".</span></div>";
+    }
   }
 
   function bragLine() {
@@ -287,7 +383,7 @@
           " week" + (s.weeks === 1 ? "" : "s") + '</div><div class="qm-tile-s">' + streakTxt + "</div></div>" +
         '<div class="qm-tile"><div class="qm-tile-k">Weeks completed</div><div class="qm-tile-v">🏁 ' + done + " / " + total + "</div>" +
           '<div class="qm-bar"><div class="qm-bar-fill" style="width:' + lpct + '%"></div></div>' +
-          '<div class="qm-tile-s">' + (done === total && total ? "All caught up. Show-off." : "Old weeks count too. Catch up any time.") + "</div></div>" +
+          '<div class="qm-tile-s">' + (done === total && total ? "All caught up. Show-off." : "Finish before the deadline to earn the XP.") + "</div></div>" +
       "</div>" +
       '<div class="qm-badges">' + b + "</div>" +
       '<div class="qm-dash-actions">' +
@@ -316,6 +412,8 @@
   function refreshAll() {
     initLessonBars(document);
     initStatus(document);
+    initDue(document);
+    initCurrent(document);
     initDashboard(document);
   }
 
@@ -324,6 +422,7 @@
     initQuizzes(document);
     initComplete(document);
     refreshAll();
+    if (!window.__qmTimer) window.__qmTimer = setInterval(function () { initDue(document); initCurrent(document); initLessonBars(document); }, 60000);
   }
 
   if (window.document$ && typeof window.document$.subscribe === "function") {

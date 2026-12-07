@@ -18,9 +18,11 @@ real or work data out of it.
 
 1. Copy `templates/week-template.md` to `docs/weeks/week-NN.md` and fill it in.
    Give every step a unique `data-id` (for example `w2-s1`) and set `data-lesson="week-NN"`.
-2. Add one line to `docs/javascripts/lessons.js`.
+2. Add an entry to `docs/javascripts/lessons.js` with `opens` and `due` (IST). Set the deadline per
+   challenge: a 10 to 15 minute task gets about 3 days. After `due` the week closes by itself: it counts
+   as done for everyone, stays open for practice, and gives no more XP.
 3. Add the page to `nav` in `mkdocs.yml`.
-4. Add a row to the table in `docs/weeks/index.md` and swap the "This week's challenge" row in `docs/index.md`.
+4. Add a row to the table in `docs/weeks/index.md`. The home page picks up the live challenge and its countdown by itself.
 5. Commit to `main`. The site rebuilds itself in about a minute.
 
 Never rename an old `data-id`: that's how people's ticks are remembered.

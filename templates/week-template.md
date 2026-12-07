@@ -2,7 +2,7 @@
 
 <div class="qm-pills">
 <span class="qm-pill">⏱ 30 to 45 min</span>
-<span class="qm-pill">📅 Due Sat DD Mon, 11:59 PM IST</span>
+<span class="qm-pill qm-due" data-lesson="week-NN"></span>
 <span class="qm-pill">📦 Data: NAME</span>
 </div>
 
@@ -44,6 +44,6 @@ What to try.
 
 ## 📸 Submit it
 
-Post on our Discord. If it gets a 🔥 from the organiser, it lands in the [dashboard gallery](../gallery/index.md) by itself: a screenshot plus one line answering a question.
+Post in **#weekly-challenge** on Discord. It shows up in the [dashboard gallery](../gallery/index.md) automatically: a screenshot plus one line answering a question.
 
 <div class="qm-complete" data-lesson="week-NN"></div>

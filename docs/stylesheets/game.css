@@ -161,3 +161,13 @@
 .md-typeset .qm-upload-msg { margin: 0; font-weight: 600; }
 .qm-upload-msg.good { color: var(--qm-good); }
 .qm-upload-msg.bad { color: var(--qm-bad); }
+
+/* ---------- current challenge + deadlines ---------- */
+.md-typeset a.qm-current, .qm-current { display: flex; flex-direction: column; gap: .35rem; padding: 1rem 1.2rem;
+  border: 2px solid var(--qm-yellow); border-radius: 18px; background: var(--qm-card); color: inherit; margin: .5rem 0 1rem; }
+.md-typeset a.qm-current:hover { box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+.qm-current .qm-btn { align-self: flex-start; margin-top: .4rem; }
+.qm-current-due { font-size: .8rem; }
+.qm-current--idle { border-style: dashed; border-color: var(--qm-line); }
+.qm-lesson-bar--closed { color: var(--qm-good); }
+.qm-lesson-bar--closed .qm-bar-label { flex-wrap: wrap; }

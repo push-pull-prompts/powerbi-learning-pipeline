@@ -3,7 +3,7 @@
 <div class="qm-pills">
 <span class="qm-pill">⏱ 30 to 45 min</span>
 <span class="qm-pill">🧑‍🎓 Zero experience OK</span>
-<span class="qm-pill">📅 Was due Sat 5 Dec, 11:59 PM IST (still worth XP!)</span>
+<span class="qm-pill qm-due" data-lesson="week-01"></span>
 <span class="qm-pill">📦 Data: Financial Sample</span>
 </div>
 
@@ -142,7 +142,7 @@ A *measure* is a recipe card, not a cake. Power BI re-bakes it fresh every time 
 
 ## 📸 Submit it
 
-Post on our Discord. If it gets a 🔥 from the organiser, it lands in the [dashboard gallery](../gallery/index.md) by itself:
+Post in **#weekly-challenge** on Discord. It shows up in the [dashboard gallery](../gallery/index.md) automatically:
 
 1. A screenshot of your page.
 2. One line: **why did the card's number change when you clicked a bar?**

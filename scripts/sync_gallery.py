@@ -100,13 +100,19 @@ def env_list(name):
 
 
 def load_weeks():
-    """Read week id, title and due date from lessons.js."""
+    """Read week id, title and opening date from lessons.js."""
     text = LESSONS_JS.read_text()
     weeks = []
-    for m in re.finditer(r'id:\s*"([^"]+)",\s*title:\s*"([^"]+)",\s*due:\s*"(\d{4}-\d{2}-\d{2})"', text):
-        due = dt.date.fromisoformat(m.group(3))
-        start = due - dt.timedelta(days=due.weekday())  # Monday of the due week
-        weeks.append({"id": m.group(1), "title": m.group(2), "start": start})
+    for block in re.findall(r"\{[^{}]*\}", text):
+        get = lambda k: (re.search(k + r':\s*"([^"]+)"', block) or [None, None])[1]
+        wid, title = get("id"), get("title")
+        stamp = get("opens") or get("due")
+        if not (wid and title and stamp):
+            continue
+        day = dt.date.fromisoformat(stamp[:10])
+        if not get("opens"):
+            day -= dt.timedelta(days=day.weekday())  # fall back to the Monday of the due week
+        weeks.append({"id": wid, "title": title, "start": day})
     weeks.sort(key=lambda w: w["start"])
     return weeks
 
@@ -207,7 +213,7 @@ def write_page(entries, weeks):
         "",
         "The wall of fame.",
         "",
-        "Post your screenshot on our Discord. If it gets a 🔥 from the organiser, it lands here by itself",
+        "Post your screenshot in **#weekly-challenge** on Discord and it shows up here automatically",
         "within about an hour.",
         "",
         "Messy first tries welcome. Progress beats pretty.",

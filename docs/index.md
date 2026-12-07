@@ -17,20 +17,18 @@ Think of Power BI like a **LEGO set for numbers**. The data is the box of bricks
 
 ## This week's challenge
 
-| Week | Challenge | Due | You |
-|---|---|---|---|
-| 1 | [Your first report](weeks/week-01.md) | Sat 5 Dec, 11:59 PM IST | <span class="qm-status" data-lesson="week-01"></span> |
+<div id="qm-current"></div>
 
-Missed a week? Old weeks never expire. They all live in the [challenge archive](weeks/index.md) and still earn you XP.
+Missed a week? Old weeks stay in the [challenge archive](weeks/index.md) forever. Great for practice, but XP only counts before the deadline.
 
 ## How a week works
 
 | Day | What happens |
 |---|---|
 | **Monday** | New challenge drops here and in Discord |
-| **Mon to Sat** | Do it, tick the steps, take the quiz |
-| **Saturday 11:59 PM IST** | Post your screenshot on Discord. A 🔥 from the organiser puts it in the [gallery](gallery/index.md) |
-| **Sunday** | Review together ⭐ |
+| **Until the deadline** | Do it, tick the steps, take the quiz. Each challenge has its own deadline (usually about 3 days), shown on its page with a countdown ⏳ |
+| **Deadline** | Post your screenshot in **#weekly-challenge** on Discord. It shows up in the [gallery](gallery/index.md) automatically |
+| **After the deadline** | Review together ⭐ The week closes and counts as done for everyone |
 
 ## How you earn XP
 
@@ -41,6 +39,8 @@ Missed a week? Old weeks never expire. They all live in the [challenge archive](
 | Did a bonus side quest | 25 |
 | Finished a whole week | 50 |
 
-Your **streak** counts weeks in a row where you did *anything*. One tick on Thursday keeps the fire alive. 🔥
+XP only counts **before the deadline**. Closed weeks stay open for practice, just without points. Beat the clock. ⏰
+
+Your **streak** counts weeks in a row where you did *anything*. One tick keeps the fire alive. 🔥
 
 New here? Start with [Start here](start-here.md). It takes 10 minutes.
