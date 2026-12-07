@@ -19,6 +19,7 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -36,13 +37,28 @@ FIRE = "\U0001F525"
 IMAGE_EXT = {"image/png": "png", "image/jpeg": "jpg", "image/gif": "gif", "image/webp": "webp"}
 
 
+HINTS = {
+    401: "The bot token is wrong or was reset. Copy a fresh one into the DISCORD_BOT_TOKEN secret.",
+    403: "The bot can't see this channel. In Discord: channel settings > Permissions > add the bot with "
+         "View Channel + Read Message History. Also check the channel ID is from this server.",
+    404: "No channel with this ID. Re-copy it: right-click the channel > Copy Channel ID.",
+}
+
+
 def http_get(url, token=None):
     headers = {"User-Agent": UA}
     if token:
         headers["Authorization"] = "Bot " + token
     req = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return r.read()
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return r.read()
+    except urllib.error.HTTPError as e:
+        if not token:
+            raise
+        body = e.read().decode("utf-8", "replace")[:300]
+        path = url.split("/api/v10", 1)[-1].split("?")[0]
+        sys.exit(f"Discord said {e.code} for {path}: {body}\nHint: {HINTS.get(e.code, 'see the message above.')}")
 
 
 def fetch_messages(token, channel):
@@ -123,6 +139,7 @@ def main():
         return 0
     if fake:
         channels = channels or ["fake"]
+    print(f"Reading {len(channels)} channel(s); {len(approvers)} approver(s) set.")
     if not approvers:
         print("Warning: DISCORD_APPROVER_IDS is empty, so no 🔥 reaction will count.", file=sys.stderr)
 
