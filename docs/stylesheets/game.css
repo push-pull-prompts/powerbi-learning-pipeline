@@ -131,3 +131,13 @@
 .md-typeset .grid.cards img { border-radius: 10px; }
 .qm-placeholder { display: grid; place-items: center; aspect-ratio: 16 / 9; border-radius: 10px;
   background: var(--qm-blue-soft); color: var(--qm-muted); font-size: 2rem; }
+
+/* ---------- auto gallery ---------- */
+.qm-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; margin: 1rem 0 2rem; }
+.md-typeset .qm-gallery figure { margin: 0; border: 1.5px solid var(--qm-line); border-radius: 14px; overflow: hidden;
+  background: var(--qm-card); display: flex; flex-direction: column; max-width: none; }
+.md-typeset .qm-gallery img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; transition: transform .2s; }
+.md-typeset .qm-gallery a:hover img { transform: scale(1.03); }
+.md-typeset .qm-gallery figcaption { padding: .5rem .8rem .7rem; font-size: .72rem; text-align: left; margin: 0; max-width: none; }
+.md-typeset .qm-gallery figcaption span { display: block; color: var(--qm-muted); margin-top: .2rem; }
+.md-typeset .qm-gallery-count { font-family: "Fredoka", sans-serif; color: var(--qm-muted); margin-top: -.4rem; }

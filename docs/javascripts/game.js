@@ -256,7 +256,7 @@
   function bragLine() {
     var x = xp(), l = level(x), s = streak(), total = (window.QM_LESSONS || []).length;
     return l.icon + " " + l.name + " · " + x + " XP · 🔥 " + s.weeks + "-week streak · " +
-      lessonsDone() + "/" + total + " weeks done · Power BI Study Group";
+      lessonsDone() + "/" + total + " weeks done · Power BI Weekly Learning";
   }
 
   function initDashboard(root) {

@@ -4,7 +4,7 @@ hide:
   - toc
 ---
 
-# Welcome to the <span class="qm-hl">Power BI Study Group</span> 📊
+# Welcome to <span class="qm-hl">Power BI Weekly Learning</span> 📊
 
 Think of Power BI like a **LEGO set for numbers**. The data is the box of bricks, and every week we build one new thing with it. No experience needed. Breaking stuff is part of the fun.
 
@@ -29,8 +29,8 @@ Missed a week? Old weeks never expire. They all live in the [challenge archive](
 |---|---|
 | **Monday** | New challenge drops here and in Discord |
 | **Mon to Sat** | Do it, tick the steps, take the quiz |
-| **Saturday 11:59 PM IST** | Post your screenshot in Discord |
-| **Sunday** | Review together. Best ones go in the [gallery](gallery/index.md) ⭐ |
+| **Saturday 11:59 PM IST** | Post your screenshot in the Discord gallery channel. It appears in the [gallery](gallery/index.md) by itself |
+| **Sunday** | Review together ⭐ |
 
 ## How you earn XP
 
