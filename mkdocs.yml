@@ -1,0 +1,70 @@
+site_name: Queryous Minds · Power BI
+site_description: Weekly Power BI challenges for the Queryous Minds study group
+# Fill this in after GitHub Pages is on, e.g. https://<your-github-name>.github.io/queryous-minds-powerbi/
+site_url: https://push-pull-prompts.github.io/powerbi-learning-pipeline/
+
+theme:
+  name: material
+  custom_dir: overrides
+  language: en
+  font:
+    text: Nunito
+    code: JetBrains Mono
+  icon:
+    logo: material/chart-bar
+  favicon: assets/favicon.svg
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Lights off
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Lights on
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - content.code.copy
+    - search.highlight
+
+nav:
+  - Home: index.md
+  - Start here: start-here.md
+  - Weekly challenges:
+      - weeks/index.md
+      - "Week 1 · Your first report": weeks/week-01.md
+  - Dashboard gallery: gallery/index.md
+
+markdown_extensions:
+  - attr_list
+  - md_in_html
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+
+extra_css:
+  - stylesheets/game.css
+extra_javascript:
+  - javascripts/lessons.js
+  - javascripts/game.js
+
+extra:
+  generator: false
+
+plugins:
+  - search
