@@ -4,6 +4,8 @@ Weekly Power BI challenges for the Queryous Minds study group, as a small game:
 step ticks, quizzes, XP, levels, badges and a weekly streak. Progress is saved in each
 visitor's own browser (localStorage). No logins, no server, no database.
 
+Live site: https://push-pull-prompts.github.io/powerbi-learning-pipeline/
+
 Built with [MkDocs Material](https://squidfunk.github.io/mkdocs-material/), published by GitHub Pages.
 
 ## Privacy
