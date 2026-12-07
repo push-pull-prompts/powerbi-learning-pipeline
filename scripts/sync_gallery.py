@@ -1,13 +1,17 @@
 """Copy dashboard screenshots from one Discord channel into the site's gallery.
 
-Runs in GitHub Actions on a timer. It reads the channel with a Discord bot,
-downloads every image, and rewrites docs/gallery/index.md.
-If someone deletes their Discord post, their picture leaves the gallery on the next run.
+Runs in GitHub Actions on a timer. It reads the channel(s) with a Discord bot and
+puts a picture in the gallery when either:
+  * an approver (Charan) reacted to the post with 🔥, or
+  * it came from the site's "Upload yours" page (posted through our own webhook).
+If the post is deleted, or the 🔥 is removed, the picture leaves on the next run.
 
 Env vars:
-  DISCORD_BOT_TOKEN   the bot's token (a GitHub secret, never commit it)
-  DISCORD_CHANNEL_ID  the channel to read (a GitHub variable or secret)
-  DISCORD_FAKE        optional: path to a JSON file of messages, for local testing
+  DISCORD_BOT_TOKEN       the bot's token (a GitHub secret, never commit it)
+  DISCORD_CHANNEL_ID      channel(s) to read, comma separated (a GitHub variable)
+  DISCORD_APPROVER_IDS    Discord user ID(s) whose 🔥 counts, comma separated (a GitHub variable)
+  DISCORD_UPLOAD_WEBHOOK  the site upload webhook URL (a GitHub secret), so its posts count
+  DISCORD_FAKE            optional: path to a JSON file of messages, for local testing
 """
 import datetime as dt
 import html
@@ -15,6 +19,7 @@ import json
 import os
 import re
 import sys
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -27,6 +32,7 @@ UA = "DiscordBot (https://github.com, 1.0)"
 MAX_BYTES = 8 * 1024 * 1024
 MAX_MESSAGES = 1000
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
+FIRE = "\U0001F525"
 IMAGE_EXT = {"image/png": "png", "image/jpeg": "jpg", "image/gif": "gif", "image/webp": "webp"}
 
 
@@ -52,6 +58,29 @@ def fetch_messages(token, channel):
         out.extend(page)
         before = page[-1]["id"]
     return out
+
+
+def fire_users(token, channel, msg):
+    """IDs of people who reacted 🔥 to this message."""
+    if os.environ.get("DISCORD_FAKE"):
+        return set(msg.get("_fire_users", []))
+    url = (f"{API}/channels/{channel}/messages/{msg['id']}/reactions/"
+           f"{urllib.parse.quote(FIRE)}?limit=100")
+    return {u["id"] for u in json.loads(http_get(url, token))}
+
+
+def has_fire(msg):
+    return any((r.get("emoji") or {}).get("name") == FIRE and r.get("count", 0) > 0
+               for r in msg.get("reactions", []))
+
+
+def webhook_id(url):
+    m = re.search(r"/webhooks/(\d+)/", url or "")
+    return m.group(1) if m else None
+
+
+def env_list(name):
+    return [x.strip() for x in os.environ.get(name, "").split(",") if x.strip()]
 
 
 def load_weeks():
@@ -85,41 +114,67 @@ def clean_caption(text):
 
 def main():
     token = os.environ.get("DISCORD_BOT_TOKEN", "").strip()
-    channel = os.environ.get("DISCORD_CHANNEL_ID", "").strip()
-    if not os.environ.get("DISCORD_FAKE") and not (token and channel):
+    channels = env_list("DISCORD_CHANNEL_ID")
+    approvers = set(env_list("DISCORD_APPROVER_IDS"))
+    upload_hook = webhook_id(os.environ.get("DISCORD_UPLOAD_WEBHOOK"))
+    fake = os.environ.get("DISCORD_FAKE")
+    if not fake and not (token and channels):
         print("No Discord bot set up yet (DISCORD_BOT_TOKEN / DISCORD_CHANNEL_ID). Nothing to do.")
         return 0
+    if fake:
+        channels = channels or ["fake"]
+    if not approvers:
+        print("Warning: DISCORD_APPROVER_IDS is empty, so no 🔥 reaction will count.", file=sys.stderr)
 
     weeks = load_weeks()
-    messages = fetch_messages(token, channel)
+    week_ids = {w["id"]: w for w in weeks}
     IMG_DIR.mkdir(parents=True, exist_ok=True)
     keep, entries = set(), []
 
-    for msg in messages:
-        if msg.get("author", {}).get("bot"):
-            continue
-        author = msg.get("author", {})
-        name = author.get("global_name") or author.get("username") or "Someone"
-        when = dt.datetime.fromisoformat(msg["timestamp"].replace("Z", "+00:00")).astimezone(IST)
-        for i, att in enumerate(msg.get("attachments", [])):
-            ext = IMAGE_EXT.get((att.get("content_type") or "").split(";")[0])
-            if not ext or att.get("size", 0) > MAX_BYTES:
+    for channel in channels:
+        for msg in fetch_messages(token, channel):
+            images = [(i, a) for i, a in enumerate(msg.get("attachments", []))
+                      if IMAGE_EXT.get((a.get("content_type") or "").split(";")[0])
+                      and a.get("size", 0) <= MAX_BYTES]
+            if not images:
                 continue
-            fname = f"{msg['id']}_{i}.{ext}"
-            path = IMG_DIR / fname
-            if not path.exists():
-                try:
-                    path.write_bytes(http_get(att["url"]))
-                    print("saved", fname)
-                except Exception as e:  # one bad image shouldn't stop the rest
-                    print("skip", fname, e, file=sys.stderr)
-                    continue
-            keep.add(fname)
-            entries.append({"file": fname, "name": html.escape(name), "when": when,
-                            "caption": clean_caption(msg.get("content")),
-                            "week": week_for(when.date(), weeks)})
+            author = msg.get("author", {})
+            from_site = bool(upload_hook) and msg.get("webhook_id") == upload_hook
+            if from_site:
+                approved = True
+            elif author.get("bot") or msg.get("webhook_id"):
+                continue
+            else:
+                approved = has_fire(msg) and bool(approvers & fire_users(token, channel, msg))
+            if not approved:
+                continue
 
-    for f in IMG_DIR.iterdir():  # posts deleted on Discord leave the gallery too
+            name = author.get("global_name") or author.get("username") or "Someone"
+            content = msg.get("content") or ""
+            if from_site:
+                name = re.sub(r"^\W+", "", name).strip() or "Someone"
+            tag = re.search(r"\bweek-\d+\b", content)
+            content = re.sub(r"(?m)^-# .*$", "", content)  # drop the site's small tag line
+            when = dt.datetime.fromisoformat(msg["timestamp"].replace("Z", "+00:00")).astimezone(IST)
+            week = week_ids.get(tag.group(0)) if tag else None
+            week = week or week_for(when.date(), weeks)
+
+            for i, att in images:
+                ext = IMAGE_EXT[(att.get("content_type") or "").split(";")[0]]
+                fname = f"{msg['id']}_{i}.{ext}"
+                path = IMG_DIR / fname
+                if not path.exists():
+                    try:
+                        path.write_bytes(http_get(att["url"]))
+                        print("saved", fname)
+                    except Exception as e:  # one bad image shouldn't stop the rest
+                        print("skip", fname, e, file=sys.stderr)
+                        continue
+                keep.add(fname)
+                entries.append({"file": fname, "name": html.escape(name), "when": when,
+                                "caption": clean_caption(content), "week": week})
+
+    for f in IMG_DIR.iterdir():  # deleted or un-🔥'd posts leave the gallery too
         if f.is_file() and not f.name.startswith(".") and f.name not in keep:
             f.unlink()
             print("removed", f.name)
@@ -133,9 +188,12 @@ def write_page(entries, weeks):
     lines = [
         "# Dashboard gallery 🖼️",
         "",
-        "The wall of fame. Post a screenshot of your dashboard in our Discord gallery channel and it shows up here",
-        "by itself within about an hour. Messy first tries welcome: progress beats pretty. Delete your Discord post",
-        "and it disappears from here too.",
+        "The wall of fame.",
+        "",
+        "Post your screenshot on our Discord. If it gets a 🔥 from the organiser, it lands here by itself",
+        "within about an hour.",
+        "",
+        "Messy first tries welcome. Progress beats pretty.",
         "",
     ]
     if not entries:

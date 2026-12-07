@@ -29,7 +29,7 @@ Missed a week? Old weeks never expire. They all live in the [challenge archive](
 |---|---|
 | **Monday** | New challenge drops here and in Discord |
 | **Mon to Sat** | Do it, tick the steps, take the quiz |
-| **Saturday 11:59 PM IST** | Post your screenshot in the Discord gallery channel. It appears in the [gallery](gallery/index.md) by itself |
+| **Saturday 11:59 PM IST** | Post your screenshot on Discord. A 🔥 from the organiser puts it in the [gallery](gallery/index.md) |
 | **Sunday** | Review together ⭐ |
 
 ## How you earn XP

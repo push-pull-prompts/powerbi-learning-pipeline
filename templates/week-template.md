@@ -44,6 +44,6 @@ What to try.
 
 ## 📸 Submit it
 
-Post in our Discord **gallery channel**. It lands in the [dashboard gallery](../gallery/index.md) within about an hour: a screenshot plus one line answering a question.
+Post on our Discord. If it gets a 🔥 from the organiser, it lands in the [dashboard gallery](../gallery/index.md) by itself: a screenshot plus one line answering a question.
 
 <div class="qm-complete" data-lesson="week-NN"></div>

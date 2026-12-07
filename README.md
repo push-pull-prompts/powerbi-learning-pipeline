@@ -25,27 +25,32 @@ real or work data out of it.
 
 Never rename an old `data-id`: that's how people's ticks are remembered.
 
-## Gallery (automatic, from Discord)
+## Gallery (automatic, organiser 🔥)
 
-`.github/workflows/gallery.yml` runs every hour. It reads one Discord channel with a bot,
-copies every image into `docs/gallery/images/`, rewrites `docs/gallery/index.md`, and republishes.
-Posts deleted on Discord leave the gallery on the next run. Each picture is filed under the
-challenge week that was running when it was posted (from the dates in `lessons.js`).
+Members post screenshots on Discord. When an approver (the organiser) reacts with 🔥, the picture
+goes on the gallery wall. Remove the 🔥 or delete the post and it leaves on the next run.
+Each picture is filed under the challenge week that was running when it was posted
+(dates from `lessons.js`).
+
+`.github/workflows/gallery.yml` runs every hour: it reads the watched channel(s) with a bot, copies
+pictures into `docs/gallery/images/`, rewrites `docs/gallery/index.md`, and republishes.
 
 One-time setup:
 
-1. https://discord.com/developers/applications → **New Application** → name it → **Bot** tab →
-   **Reset Token** → copy the token. On the same tab, turn on **Message Content Intent**.
-2. **OAuth2 → URL Generator**: tick `bot`, then permissions **View Channels** and **Read Message History**.
-   Open the generated link and add the bot to your server.
-3. In Discord, give the bot access to the gallery channel only. Copy the channel ID
-   (User Settings → Advanced → Developer Mode, then right-click the channel → Copy Channel ID).
-4. In this repo: **Settings → Secrets and variables → Actions**.
-   - **Secrets** tab → New secret `DISCORD_BOT_TOKEN` = the token.
-   - **Variables** tab → New variable `DISCORD_CHANNEL_ID` = the channel ID.
+1. https://discord.com/developers/applications → **New Application** → **Bot** tab →
+   **Reset Token**, copy it. On the same tab switch on **Message Content Intent**.
+2. **OAuth2 → URL Generator**: tick `bot`, then **View Channels** and **Read Message History**.
+   Open the link and add the bot to your server, with access only to the channels it should watch.
+3. Discord **User Settings → Advanced → Developer Mode** on. Right-click each channel → **Copy Channel ID**.
+   Right-click your own name → **Copy User ID**.
+4. Repo **Settings → Secrets and variables → Actions**:
+   - Secret: `DISCORD_BOT_TOKEN`
+   - Variables: `DISCORD_CHANNEL_ID` (comma separated if several), `DISCORD_APPROVER_IDS` (your user ID)
 5. **Actions → Sync gallery from Discord → Run workflow** to test it.
 
-Test locally without Discord: `DISCORD_FAKE=messages.json python scripts/sync_gallery.py`.
+A site upload page is built on the `upload-page` branch but not switched on.
+
+Test locally: `DISCORD_FAKE=messages.json DISCORD_APPROVER_IDS=1 python scripts/sync_gallery.py`.
 
 ## Preview on your own computer
 
