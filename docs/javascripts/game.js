@@ -1,4 +1,4 @@
-/* Queryous Minds game layer.
+/* Study group game layer.
    Everything lives in this browser's localStorage. No login, no server.
    XP:   step ticked 10 · side quest 25 · quiz answered right 20 · week completed 50
    Streak: weeks in a row (Mon to Sun, IST) with at least one thing done. */
@@ -256,7 +256,7 @@
   function bragLine() {
     var x = xp(), l = level(x), s = streak(), total = (window.QM_LESSONS || []).length;
     return l.icon + " " + l.name + " · " + x + " XP · 🔥 " + s.weeks + "-week streak · " +
-      lessonsDone() + "/" + total + " weeks done · Queryous Minds Power BI";
+      lessonsDone() + "/" + total + " weeks done · Power BI Study Group";
   }
 
   function initDashboard(root) {

@@ -4,7 +4,7 @@ hide:
   - toc
 ---
 
-# Welcome to <span class="qm-hl">Queryous Minds</span> 📊
+# Welcome to the <span class="qm-hl">Power BI Study Group</span> 📊
 
 Think of Power BI like a **LEGO set for numbers**. The data is the box of bricks, and every week we build one new thing with it. No experience needed. Breaking stuff is part of the fun.
 

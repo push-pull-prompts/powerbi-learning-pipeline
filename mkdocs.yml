@@ -1,6 +1,5 @@
-site_name: Queryous Minds · Power BI
-site_description: Weekly Power BI challenges for the Queryous Minds study group
-# Fill this in after GitHub Pages is on, e.g. https://<your-github-name>.github.io/queryous-minds-powerbi/
+site_name: Power BI Study Group
+site_description: Weekly Power BI challenges for the study group
 site_url: https://push-pull-prompts.github.io/powerbi-learning-pipeline/
 
 theme:

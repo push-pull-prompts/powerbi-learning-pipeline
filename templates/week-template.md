@@ -44,6 +44,6 @@ What to try.
 
 ## 📸 Submit it
 
-Post in **Week NN submissions** on Discord: a screenshot plus one line answering a question.
+Post on our Discord, where this week's challenge was announced: a screenshot plus one line answering a question.
 
 <div class="qm-complete" data-lesson="week-NN"></div>

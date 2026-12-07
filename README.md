@@ -1,6 +1,6 @@
-# Queryous Minds · Power BI
+# Power BI Study Group
 
-Weekly Power BI challenges for the Queryous Minds study group, as a small game:
+Weekly Power BI challenges for the study group, as a small game:
 step ticks, quizzes, XP, levels, badges and a weekly streak. Progress is saved in each
 visitor's own browser (localStorage). No logins, no server, no database.
 

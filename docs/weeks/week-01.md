@@ -142,7 +142,7 @@ A *measure* is a recipe card, not a cake. Power BI re-bakes it fresh every time 
 
 ## 📸 Submit it
 
-Post in **Week 1 submissions** on Discord:
+Post on our Discord, where this week's challenge was announced:
 
 1. A screenshot of your page.
 2. One line: **why did the card's number change when you clicked a bar?**
