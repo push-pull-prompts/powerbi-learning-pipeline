@@ -38,9 +38,10 @@ theme:
 nav:
   - Home: index.md
   - Start here: start-here.md
-  - Weekly challenges:
-      - weeks/index.md
-      - "Week 1 · Your first report": weeks/week-01.md
+  - Tasks:
+      - tasks/index.md
+      - "Task 1 · Your first report": tasks/task-01.md
+      - "Task 2 · The profit detective": tasks/task-02.md
   - Dashboard gallery: gallery/index.md
 
 markdown_extensions:

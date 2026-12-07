@@ -14,16 +14,16 @@ Power BI Desktop is the free Windows app we use for everything.
 
 ## 2. Get the data
 
-Most weeks use data that's **already inside Power BI**, so there is nothing to download. Each week's page says exactly where the data comes from and gives you a download link if you need one.
+Most tasks use data that's **already inside Power BI**, so there is nothing to download. Each task's page says exactly where the data comes from and gives you a download link if you need one.
 
 ## 3. How to do a challenge
 
-1. Open the week's page.
+1. Open the task's page.
 2. Follow the step cards. Each card has a picture first, words second.
 3. Tap **I did this** on each card. Watch your XP go up. Feel things.
 4. Take the mini quiz at the bottom.
 5. Post a screenshot in **#weekly-challenge** on Discord. It shows up in the [dashboard gallery](gallery/index.md) automatically.
-6. Tap **Mark this week complete**. Enjoy the confetti. You earned it.
+6. Tap **Mark this task complete**. Enjoy the confetti. You earned it.
 
 ## 4. House rules
 

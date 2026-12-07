@@ -176,7 +176,7 @@ def main():
             content = msg.get("content") or ""
             if from_site:
                 name = re.sub(r"^\W+", "", name).strip() or "Someone"
-            tag = re.search(r"\bweek-\d+\b", content)
+            tag = re.search(r"\b(?:task|week)-\d+\b", content)
             content = re.sub(r"(?m)^-# .*$", "", content)  # drop the site's small tag line
             when = dt.datetime.fromisoformat(msg["timestamp"].replace("Z", "+00:00")).astimezone(IST)
             week = week_ids.get(tag.group(0)) if tag else None

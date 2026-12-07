@@ -1,9 +1,9 @@
 /* Study group game layer.
    Everything lives in this browser's localStorage. No login, no server.
-   XP:   step ticked 10 · side quest 25 · quiz answered right 20 · week completed 50
+   XP:   step ticked 10 · side quest 25 · quiz answered right 20 · task completed 50
    Streak: weeks in a row (Mon to Sun, IST) with at least one thing done.
-   Deadlines: XP only counts if earned before a week's deadline (lessons.js "due").
-   After the deadline the week is closed: done for everyone, practice only, no XP. */
+   Deadlines: XP only counts if earned before a task's deadline (lessons.js "due").
+   After the deadline the task is closed: done for everyone, practice only, no XP. */
 (function () {
   "use strict";
   var KEY = "qm-pbi-progress-v1";
@@ -66,7 +66,7 @@
   function dueMs(l) { return Date.parse(l.due); }
   function opensMs(l) { return l.opens ? Date.parse(l.opens) : 0; }
   function isClosed(l) { return !!l && Date.now() > dueMs(l); }
-  // A tick counts if it was made before that week's deadline.
+  // A tick counts if it was made before that task's deadline.
   function earned(val, lesson) {
     if (!val) return false;
     if (!lesson) return true;
@@ -127,7 +127,7 @@
     while (weeks[cur]) { n++; cur = shiftWeek(cur, -1); }
     return { weeks: n, safe: activeThisWeek };
   }
-  function lessonsDone() { // closed weeks count as done for everyone
+  function lessonsDone() { // closed tasks count as done for everyone
     return lessons().filter(function (l) { return isClosed(l) || earned(state.lessons[l.id], l); }).length;
   }
   function ownFinished() {
@@ -146,7 +146,7 @@
     return [
       { icon: "👣", name: "First click", tip: "Tick your first step", got: c.steps >= 1 },
       { icon: "🧠", name: "Quiz whiz", tip: "Get 3 quiz questions right", got: c.quizzes >= 3 },
-      { icon: "🏁", name: "Finisher", tip: "Complete a whole week", got: done >= 1 },
+      { icon: "🏁", name: "Finisher", tip: "Complete a whole task", got: done >= 1 },
       { icon: "🗺️", name: "Side quester", tip: "Do a bonus side quest", got: c.sides >= 1 },
       { icon: "🔥", name: "On fire", tip: "2-week streak", got: s.weeks >= 2 },
       { icon: "🌋", name: "Unstoppable", tip: "4-week streak", got: s.weeks >= 4 },
@@ -268,7 +268,7 @@
       var lid = bar.getAttribute("data-lesson"), l = lessonById(lid);
       if (isClosed(l)) {
         bar.classList.add("qm-lesson-bar--closed");
-        bar.innerHTML = '<div class="qm-bar-label"><span>✅ <strong>This week is closed</strong> and counts as done for everyone.</span>' +
+        bar.innerHTML = '<div class="qm-bar-label"><span>✅ <strong>This task is closed</strong> and counts as done for everyone.</span>' +
           "<span>Practice freely. No XP here.</span></div>";
         return;
       }
@@ -276,7 +276,7 @@
       var done = ids.filter(function (i) { return state.steps[i]; }).length;
       var pct = ids.length ? Math.round((done / ids.length) * 100) : 0;
       bar.innerHTML =
-        '<div class="qm-bar-label"><span>Your progress this week' + (l ? " · ⏳ " + timeLeft(dueMs(l)) : "") +
+        '<div class="qm-bar-label"><span>Your progress on this task' + (l ? " · ⏳ " + timeLeft(dueMs(l)) : "") +
         "</span><strong>" + done + " / " + ids.length + " steps" + (state.lessons[lid] ? " · 🏁 completed" : "") + "</strong></div>" +
         '<div class="qm-bar"><div class="qm-bar-fill" style="width:' + pct + '%"></div></div>';
     });
@@ -287,20 +287,20 @@
       var id = box.getAttribute("data-lesson");
       function paint() {
         if (isClosed(lessonById(id))) {
-          box.innerHTML = '<p class="qm-complete-msg">✅ This week is closed and already counts as complete for everyone. ' +
+          box.innerHTML = '<p class="qm-complete-msg">✅ This task is closed and already counts as complete for everyone. ' +
             "Keep an eye on Discord for the next challenge!</p>";
           return;
         }
         var on = !!state.lessons[id];
         box.innerHTML = on
-          ? '<p class="qm-complete-msg">🏁 You finished this week. Absolute legend.</p>' +
+          ? '<p class="qm-complete-msg">🏁 You finished this task. Absolute legend.</p>' +
             '<button type="button" class="qm-btn qm-btn--ghost">Undo</button>'
           : '<p class="qm-complete-msg">Posted your screenshot in Discord? Claim your finish line.</p>' +
-            '<button type="button" class="qm-btn">🏁 Mark this week complete <small>+' + XP.lesson + " XP</small></button>";
+            '<button type="button" class="qm-btn">🏁 Mark this task complete <small>+' + XP.lesson + " XP</small></button>";
         box.querySelector("button").addEventListener("click", function () {
           if (isClosed(lessonById(id))) { paint(); return; }
           state.lessons[id] = state.lessons[id] ? false : stamp();
-          if (state.lessons[id]) { logActivity(); award(XP.lesson, "week complete"); confetti(); }
+          if (state.lessons[id]) { logActivity(); award(XP.lesson, "task complete"); confetti(); }
           save(state); paint(); refreshAll();
         });
       }
@@ -352,7 +352,7 @@
   function bragLine() {
     var x = xp(), l = level(x), s = streak(), total = (window.QM_LESSONS || []).length;
     return l.icon + " " + l.name + " · " + x + " XP · 🔥 " + s.weeks + "-week streak · " +
-      lessonsDone() + "/" + total + " weeks done · Power BI Weekly Learning";
+      lessonsDone() + "/" + total + " tasks done · Power BI Weekly Learning";
   }
 
   function initDashboard(root) {
@@ -368,7 +368,7 @@
     } else { xpct = 100; nextTxt = "Max level. Go touch grass. 🌱"; }
     var streakTxt = s.weeks === 0
       ? "No streak yet. Tick one step this week to light the fire."
-      : (s.safe ? "Safe for this week. See you next Monday."
+      : (s.safe ? "Safe for this week. Nice."
                 : "Do one thing before Sunday night or the fire goes out! 🧯");
     var b = badges().map(function (bd) {
       return '<span class="qm-badge' + (bd.got ? " qm-badge--got" : "") + '" title="' + bd.tip + '">' +
@@ -381,7 +381,7 @@
           '<div class="qm-tile-s">' + x + " XP · " + nextTxt + "</div></div>" +
         '<div class="qm-tile"><div class="qm-tile-k">Streak</div><div class="qm-tile-v">🔥 ' + s.weeks +
           " week" + (s.weeks === 1 ? "" : "s") + '</div><div class="qm-tile-s">' + streakTxt + "</div></div>" +
-        '<div class="qm-tile"><div class="qm-tile-k">Weeks completed</div><div class="qm-tile-v">🏁 ' + done + " / " + total + "</div>" +
+        '<div class="qm-tile"><div class="qm-tile-k">Tasks completed</div><div class="qm-tile-v">🏁 ' + done + " / " + total + "</div>" +
           '<div class="qm-bar"><div class="qm-bar-fill" style="width:' + lpct + '%"></div></div>' +
           '<div class="qm-tile-s">' + (done === total && total ? "All caught up. Show-off." : "Finish before the deadline to earn the XP.") + "</div></div>" +
       "</div>" +

@@ -7,7 +7,7 @@ within about an hour.
 
 Messy first tries welcome. Progress beats pretty.
 
-## Week 1 · Your first report
+## Task 1 · Your first report
 
 <p class="qm-gallery-count">🏆 2 dashboards posted</p>
 

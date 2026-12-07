@@ -1,13 +1,13 @@
-# Week 1 · Your <span class="qm-hl">first report</span>
+# Task 1 · Your <span class="qm-hl">first report</span>
 
 <div class="qm-pills">
 <span class="qm-pill">⏱ 30 to 45 min</span>
 <span class="qm-pill">🧑‍🎓 Zero experience OK</span>
-<span class="qm-pill qm-due" data-lesson="week-01"></span>
+<span class="qm-pill qm-due" data-lesson="task-01"></span>
 <span class="qm-pill">📦 Data: Financial Sample</span>
 </div>
 
-<div class="qm-lesson-bar" data-lesson="week-01"></div>
+<div class="qm-lesson-bar" data-lesson="task-01"></div>
 
 **Mission:** build one small page with a big number, a bar chart, and visuals that talk to each other. Think of it as your first LEGO model: small, a bit wobbly, and 100% yours.
 
@@ -149,4 +149,4 @@ Post in **#weekly-challenge** on Discord. It shows up in the [dashboard gallery]
 
 Messy is fine. Half done is fine. Not posting is the only way to lose. *(Pictures above are sketches. Your screen and numbers may look a little different.)*
 
-<div class="qm-complete" data-lesson="week-01"></div>
+<div class="qm-complete" data-lesson="task-01"></div>

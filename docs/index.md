@@ -15,20 +15,20 @@ Think of Power BI like a **LEGO set for numbers**. The data is the box of bricks
 !!! info "Where does my progress live?"
     Right here in **this browser**, on **this device**. No login, no account, nobody watching. Like a sticker book that lives in your backpack: switch phones or clear your browser and the stickers stay behind. Use the same browser each week and you're golden.
 
-## This week's challenge
+## Current task
 
 <div id="qm-current"></div>
 
-Missed a week? Old weeks stay in the [challenge archive](weeks/index.md) forever. Great for practice, but XP only counts before the deadline.
+Missed one? Old tasks stay in the [task archive](tasks/index.md) forever. Great for practice, but XP only counts before the deadline.
 
-## How a week works
+## How a task works
 
 | Day | What happens |
 |---|---|
-| **Monday** | New challenge drops here and in Discord |
-| **Until the deadline** | Do it, tick the steps, take the quiz. Each challenge has its own deadline (usually about 3 days), shown on its page with a countdown ⏳ |
+| **Task drops** | New task appears here and in Discord |
+| **Until the deadline** | Do it, tick the steps, take the quiz. Each task has its own deadline (usually about 3 days), shown on its page with a countdown ⏳ |
 | **Deadline** | Post your screenshot in **#weekly-challenge** on Discord. It shows up in the [gallery](gallery/index.md) automatically |
-| **After the deadline** | Review together ⭐ The week closes and counts as done for everyone |
+| **After the deadline** | Review together ⭐ The task closes and counts as done for everyone |
 
 ## How you earn XP
 
@@ -37,9 +37,9 @@ Missed a week? Old weeks stay in the [challenge archive](weeks/index.md) forever
 | Ticked a step | 10 |
 | Got a quiz question right | 20 |
 | Did a bonus side quest | 25 |
-| Finished a whole week | 50 |
+| Finished a whole task | 50 |
 
-XP only counts **before the deadline**. Closed weeks stay open for practice, just without points. Beat the clock. ⏰
+XP only counts **before the deadline**. Closed tasks stay open for practice, just without points. Beat the clock. ⏰
 
 Your **streak** counts weeks in a row where you did *anything*. One tick keeps the fire alive. 🔥
 
