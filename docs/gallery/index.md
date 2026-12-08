@@ -2,7 +2,7 @@
 
 The wall of fame.
 
-Post your screenshot on our Discord. If it gets a 🔥 from the organiser, it lands here by itself
+Post your screenshot in **#weekly-challenge** on Discord and it shows up here automatically
 within about an hour.
 
 Messy first tries welcome. Progress beats pretty.
