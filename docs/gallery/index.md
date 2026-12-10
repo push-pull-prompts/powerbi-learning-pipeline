@@ -7,6 +7,15 @@ within about an hour.
 
 Messy first tries welcome. Progress beats pretty.
 
+## Task 2 · The profit detective
+
+<p class="qm-gallery-count">🏆 2 dashboards posted</p>
+
+<div class="qm-gallery">
+<figure><a href="images/1580077155100926033_0.png" target="_blank" rel="noopener"><img src="images/1580077155100926033_0.png" alt="Dashboard by Dwight_schrute" loading="lazy"></a><figcaption><strong>Dwight_schrute</strong> · 09 Dec<span>2nd task is completed</span></figcaption></figure>
+<figure><a href="images/1580517246734827630_0.png" target="_blank" rel="noopener"><img src="images/1580517246734827630_0.png" alt="Dashboard by RAM" loading="lazy"></a><figcaption><strong>RAM</strong> · 10 Dec</figcaption></figure>
+</div>
+
 ## Task 1 · Your first report
 
 <p class="qm-gallery-count">🏆 2 dashboards posted</p>
