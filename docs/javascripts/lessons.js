@@ -15,4 +15,8 @@ window.QM_LESSONS = [
     id: "task-02", prefix: "t2-", title: "Task 2 · The profit detective", page: "tasks/task-02/",
     opens: "2026-12-07T17:30:00+05:30", due: "2026-12-10T23:59:00+05:30",
   },
+  {
+    id: "task-03", prefix: "t3-", title: "Task 3 · The time traveller", page: "tasks/task-03/",
+    opens: "2026-12-13T13:45:00+05:30", due: "2026-12-17T23:59:00+05:30",
+  },
 ];

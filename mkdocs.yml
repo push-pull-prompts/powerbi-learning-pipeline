@@ -42,6 +42,7 @@ nav:
       - tasks/index.md
       - "Task 1 · Your first report": tasks/task-01.md
       - "Task 2 · The profit detective": tasks/task-02.md
+      - "Task 3 · The time traveller": tasks/task-03.md
   - Dashboard gallery: gallery/index.md
 
 markdown_extensions:
