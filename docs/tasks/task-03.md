@@ -25,7 +25,7 @@ Add a **Line chart**. Drag **Date** onto the **X-axis** and **Sales** onto the *
 
 You'll only see years at first. At the top of the visual, click the **forked arrow** (*Expand all down one level in the hierarchy*) twice: Year → Quarter → Month. Now you've got a line that moves month by month.
 
-**Takeaway:** a date is secretly a *hierarchy*: Year, Quarter, Month, Day. It's Google Maps for time. Start at the country, zoom into the city, then the street.
+**Gotcha:** a date is secretly a *hierarchy*: Year, Quarter, Month, Day. It's Google Maps for time. Start at the country, zoom into the city, then the street.
 { .qm-aha }
 </div>
 
@@ -50,7 +50,7 @@ Profit Margin % = DIVIDE ( [Total Profit], [Total Sales] )
 
 Click **Profit Margin %**, then in **Measure tools** set the format to **Percentage**.
 
-**Takeaway:** measures are LEGO bricks. You build *Total Sales* once, and then other measures click onto it. Change one brick and everything built on it updates. (Did Task 1's side quest? You've met Profit Margin already. This time we build it the grown-up way.)
+**Gotcha:** measures are LEGO bricks. You build *Total Sales* once, and then other measures click onto it. Change one brick and everything built on it updates. (Did Task 1's side quest? You've met Profit Margin already. This time we build it the grown-up way.)
 { .qm-aha }
 </div>
 
@@ -65,7 +65,7 @@ Click an empty spot and add a **Line and clustered column chart**. Drag:
 - **Total Sales** onto **Column y-axis**
 - **Profit Margin %** onto **Line y-axis**
 
-**Takeaway:** two questions, one chart. The columns say *how much did we sell?* The line says *how much of each rupee did we keep?* It has two rulers, one on each side, so a big number and a percentage can share a picture without one squashing the other.
+**Gotcha:** two questions, one chart. The columns say *how much did we sell?* The line says *how much of each rupee did we keep?* It has two rulers, one on each side, so a big number and a percentage can share a picture without one squashing the other.
 { .qm-aha }
 </div>
 
@@ -79,7 +79,7 @@ Look at your combo chart and answer:
 
 Write both down. That's your submission line.
 
-**Takeaway:** selling more isn't the same as earning more. An ice cream stall can sell 500 cones on a sale day and still make less than on a normal day. Always check the margin, not just the pile of money.
+**Gotcha:** selling more isn't the same as earning more. An ice cream stall can sell 500 cones on a sale day and still make less than on a normal day. Always check the margin, not just the pile of money.
 { .qm-aha }
 </div>
 
