@@ -22,7 +22,7 @@
 
 Open Power BI Desktop. On the blank page, click **Try a sample dataset**, then **Load sample data**. Tick the **financials** table and click **Load**.
 
-**Aha:** Power BI makes its own copy, like photocopying a page from a library book. Scribble all over the photocopy. The book stays clean.
+**Takeaway:** Power BI makes its own copy, like photocopying a page from a library book. Scribble all over the photocopy. The book stays clean.
 { .qm-aha }
 </div>
 
@@ -33,7 +33,7 @@ Open Power BI Desktop. On the blank page, click **Try a sample dataset**, then *
 
 Click the **table icon** on the left edge (Table view) and scroll around.
 
-**Aha:** each column is a *field*. **Σ** means "a number Power BI can add up". The rest are labels, like name tags on lunch boxes.
+**Takeaway:** each column is a *field*. **Σ** means "a number Power BI can add up". The rest are labels, like name tags on lunch boxes.
 { .qm-aha }
 </div>
 
@@ -44,7 +44,7 @@ Click the **table icon** on the left edge (Table view) and scroll around.
 
 Back on the report page (the bar-chart icon on the left), pick the **Card** visual and drag **Sales** into it.
 
-**Aha:** you never said "add it all up". Power BI did. That's *aggregation*: 700 piggy banks emptied into one big jar. It's most of what dashboards do.
+**Takeaway:** you never said "add it all up". Power BI did. That's *aggregation*: 700 piggy banks emptied into one big jar. It's most of what dashboards do.
 { .qm-aha }
 </div>
 
@@ -55,7 +55,7 @@ Back on the report page (the bar-chart icon on the left), pick the **Card** visu
 
 Click an empty spot on the page, add a **bar chart**, put **Country** on the axis and **Sales** as the value.
 
-**Aha:** every chart is a *category* (by what?) plus a *number* (how much?). "Sales by Country" is the whole recipe. Ice cream sold *by flavour*. Goals scored *by player*. Same trick.
+**Takeaway:** every chart is a *category* (by what?) plus a *number* (how much?). "Sales by Country" is the whole recipe. Ice cream sold *by flavour*. Goals scored *by player*. Same trick.
 { .qm-aha }
 </div>
 
@@ -66,7 +66,7 @@ Click an empty spot on the page, add a **bar chart**, put **Country** on the axi
 
 Click **Canada** in the bar chart and watch the card.
 
-**Aha:** visuals on a page gossip with each other. Click one and the others instantly change their story. That's *cross-filtering*, and it's why Power BI beats a static Excel chart.
+**Takeaway:** visuals on a page gossip with each other. Click one and the others instantly change their story. That's *cross-filtering*, and it's why Power BI beats a static Excel chart.
 { .qm-aha }
 </div>
 

@@ -20,7 +20,7 @@
 
 What to click, in bold.
 
-**Aha:** the one idea this step teaches.
+**Takeaway:** the one idea this step teaches.
 { .qm-aha }
 </div>
 

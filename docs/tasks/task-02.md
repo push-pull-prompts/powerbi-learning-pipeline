@@ -27,7 +27,7 @@ On the report page, click an empty spot and pick the **Matrix** visual (it looks
 - **Country** into **Columns**
 - **Profit** into **Values**
 
-**Aha:** a matrix is a bar chart's nerdy cousin. Instead of one "by what", it answers *two at once*: profit by product **and** by country. Like a times table, but for money.
+**Takeaway:** a matrix is a bar chart's nerdy cousin. Instead of one "by what", it answers *two at once*: profit by product **and** by country. Like a times table, but for money.
 { .qm-aha }
 </div>
 
@@ -38,7 +38,7 @@ On the report page, click an empty spot and pick the **Matrix** visual (it looks
 
 In the **Values** box, click the little **⌄ arrow** next to **Sum of Profit** → **Conditional formatting** → **Background color**. Leave **Format style** on **Gradient** and click **OK**.
 
-**Aha:** this is *conditional formatting*: the colour depends on the number. Your eyes find the darkest box in half a second. Reading 50 numbers one by one would take, well, homework time.
+**Takeaway:** this is *conditional formatting*: the colour depends on the number. Your eyes find the darkest box in half a second. Reading 50 numbers one by one would take, well, homework time.
 { .qm-aha }
 </div>
 
@@ -52,7 +52,7 @@ Look at your heat map and find:
 
 Write both down. That's your answer for the submission.
 
-**Aha:** a dashboard isn't art, it's a question-answering machine. Always know what question your visual answers.
+**Takeaway:** a dashboard isn't art, it's a question-answering machine. Always know what question your visual answers.
 { .qm-aha }
 </div>
 
@@ -63,7 +63,7 @@ Write both down. That's your answer for the submission.
 
 Click your matrix. In the **Filters** pane (right side), open **Product** → change **Filter type** to **Top N** → **Show items: Top 3** → drag **Profit** into **By value** → click **Apply filter**.
 
-**Aha:** Top N is a bouncer with a guest list. Only the 3 most profitable products get in. Want the losers instead? Switch **Top** to **Bottom**. 😈
+**Takeaway:** Top N is a bouncer with a guest list. Only the 3 most profitable products get in. Want the losers instead? Switch **Top** to **Bottom**. 😈
 { .qm-aha }
 </div>
 
