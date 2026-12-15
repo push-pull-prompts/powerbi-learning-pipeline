@@ -106,7 +106,11 @@ Format it as **Percentage** and drag it onto **Line y-axis** of your combo chart
 <div class="qm-step qm-side" data-id="t3-b3" markdown>
 ### Year buttons
 
-Add a **Slicer** with **Year**. In **Format visual → Slicer settings → Style**, pick **Tile**. Now you've got two chunky buttons, 2013 and 2014, that time-travel the whole page. Like a TV remote, but with a DeLorean. 🚗⚡
+1. Click an **empty spot** on the page (so nothing is selected), then click the **Slicer** icon in the Visualizations pane. A new, empty box appears.
+2. In the Data pane, expand **Date** and drag the **Year** that sits *under Date* into it. (Not the plain Year column. That one makes a slider, and sliders can't be buttons.)
+3. With the **slicer** selected (not your chart!), open **Format visual → Visual → Slicer settings → Options → Style** and pick **Tile**.
+
+Now you've got two chunky buttons, 2013 and 2014, that time-travel the whole page. Like a TV remote, but with a DeLorean. 🚗⚡
 </div>
 
 ## 🧠 Mini quiz
