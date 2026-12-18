@@ -50,6 +50,14 @@ One-time setup:
    - Variables: `DISCORD_CHANNEL_ID` (comma separated if several), `DISCORD_APPROVER_IDS` (your user ID)
 5. **Actions → Sync gallery from Discord → Run workflow** to test it.
 
+### "Where we are now" message
+
+`scripts/status_post.py` (same hourly workflow) keeps one pinned message in a Discord channel
+up to date from `lessons.js`: the live task and deadline, finished tasks, catch-up note, site link.
+It only posts when the variable `DISCORD_STATUS_CHANNEL_ID` is set. Optional `DISCORD_ORGANISER_ID`
+(defaults to the first approver). The bot needs **Send Messages** and **Pin Messages** in that channel.
+Preview the text: `STATUS_DRY_RUN=1 python scripts/status_post.py`.
+
 A site upload page is built on the `upload-page` branch but not switched on.
 
 Test locally: `DISCORD_FAKE=messages.json DISCORD_APPROVER_IDS=1 python scripts/sync_gallery.py`.
