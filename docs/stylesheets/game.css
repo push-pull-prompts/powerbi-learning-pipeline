@@ -171,3 +171,4 @@
 .qm-current--idle { border-style: dashed; border-color: var(--qm-line); }
 .qm-lesson-bar--closed { color: var(--qm-good); }
 .qm-lesson-bar--closed .qm-bar-label { flex-wrap: wrap; }
+.md-typeset .qm-catchup { background: var(--qm-blue-soft); border-radius: 10px; padding: .45rem .7rem; margin-bottom: .4rem; font-size: .75rem; }

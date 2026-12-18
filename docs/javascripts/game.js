@@ -36,6 +36,13 @@
     try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
   }
   var state = load();
+  // When did this browser first show up? New joiners get a catch-up window on old tasks.
+  if (!state.firstSeen) {
+    var early = state.days.slice().sort()[0];
+    state.firstSeen = early ? Date.parse(early + "T00:00:00+05:30") : Date.now();
+    save(state);
+  }
+  var CATCH_UP_DAYS = 14;
 
   // ---------- dates (IST) ----------
   function istNow() { return new Date(Date.now() + 330 * 60000); }
@@ -63,7 +70,12 @@
   function lessonForKey(key) {
     return lessons().filter(function (l) { return l.prefix && key.indexOf(l.prefix) === 0; })[0] || null;
   }
-  function dueMs(l) { return Date.parse(l.due); }
+  function officialDue(l) { return Date.parse(l.due); }
+  // Joined after a task closed? It stays open for you for CATCH_UP_DAYS after your first visit.
+  function isCatchUp(l) { return !!l && state.firstSeen > officialDue(l); }
+  function dueMs(l) {
+    return isCatchUp(l) ? Math.max(officialDue(l), state.firstSeen + CATCH_UP_DAYS * 86400000) : officialDue(l);
+  }
   function opensMs(l) { return l.opens ? Date.parse(l.opens) : 0; }
   function isClosed(l) { return !!l && Date.now() > dueMs(l); }
   // A tick counts if it was made before that task's deadline.
@@ -276,6 +288,8 @@
       var done = ids.filter(function (i) { return state.steps[i]; }).length;
       var pct = ids.length ? Math.round((done / ids.length) * 100) : 0;
       bar.innerHTML =
+        (isCatchUp(l) ? '<div class="qm-catchup">🆕 <strong>Catch-up mode:</strong> this task closed before you joined, so it\'s open just for you until ' +
+          fmtIST(dueMs(l)) + ". XP included. Go get it!</div>" : "") +
         '<div class="qm-bar-label"><span>Your progress on this task' + (l ? " · ⏳ " + timeLeft(dueMs(l)) : "") +
         "</span><strong>" + done + " / " + ids.length + " steps" + (state.lessons[lid] ? " · 🏁 completed" : "") + "</strong></div>" +
         '<div class="qm-bar"><div class="qm-bar-fill" style="width:' + pct + '%"></div></div>';
@@ -323,7 +337,7 @@
       if (!l) return;
       el.textContent = isClosed(l)
         ? "🔒 Closed " + fmtIST(dueMs(l))
-        : "⏳ Due " + fmtIST(dueMs(l)) + " · " + timeLeft(dueMs(l));
+        : (isCatchUp(l) ? "🆕 Catch-up until " : "⏳ Due ") + fmtIST(dueMs(l)) + " · " + timeLeft(dueMs(l));
     });
   }
 
