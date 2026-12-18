@@ -7,6 +7,15 @@ within about an hour.
 
 Messy first tries welcome. Progress beats pretty.
 
+## Task 3 · The time traveller
+
+<p class="qm-gallery-count">🏆 2 dashboards posted</p>
+
+<div class="qm-gallery">
+<figure><a href="images/1583521866440777839_0.png" target="_blank" rel="noopener"><img src="images/1583521866440777839_0.png" alt="Dashboard by GiovanniEVC" loading="lazy"></a><figcaption><strong>GiovanniEVC</strong> · 18 Dec<span>I&#x27;m attaching my homework 1</span></figcaption></figure>
+<figure><a href="images/1583521866440777839_1.png" target="_blank" rel="noopener"><img src="images/1583521866440777839_1.png" alt="Dashboard by GiovanniEVC" loading="lazy"></a><figcaption><strong>GiovanniEVC</strong> · 18 Dec<span>I&#x27;m attaching my homework 1</span></figcaption></figure>
+</div>
+
 ## Task 2 · The profit detective
 
 <p class="qm-gallery-count">🏆 2 dashboards posted</p>
