@@ -27,7 +27,6 @@ API = "https://discord.com/api/v10"
 UA = "DiscordBot (https://github.com, 1.0)"
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 MARKER = "📍 **Where we are now**"
-CATCH_UP_DAYS = 14
 
 
 def load_tasks():
@@ -63,9 +62,8 @@ def build_message(tasks, organiser, gallery_channel=None, now=None):
     if done:
         lines += ["", "✅ **Already done by the group** (you can still do them):"]
         lines += [f"• {t['title']}  ·  <{SITE}{t['page']}>" for t in done]
-        lines += ["", f"🆕 **Just joined?** Old tasks stay open for you, XP included, for "
-                      f"{CATCH_UP_DAYS} days after your first visit to the site. Start with Task 1 "
-                      "if you're new to Power BI, or jump straight into the live one."]
+        lines += ["", "🆕 **Just joined?** All old tasks stay on the site to read and follow at your own pace. "
+                      "Start with Task 1 if you're new to Power BI, or jump straight into the live one."]
     where = f"<#{gallery_channel}>" if gallery_channel else "#weekly-challenge"
     lines += ["", f"📸 Finished? Post a screenshot in {where}. It shows up on the site's gallery.",
               f"🌐 Site: <{SITE}>"]
