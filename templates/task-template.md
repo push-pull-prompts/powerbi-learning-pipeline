@@ -20,6 +20,9 @@
 
 What to click, in bold.
 
+🤔 **Why this visual?** One or two plain sentences: what question it answers and why this chart fits it better than the obvious alternative. Add one to EVERY step that picks a visual.
+{ .qm-why }
+
 **Gotcha:** the one idea this step teaches.
 { .qm-aha }
 </div>

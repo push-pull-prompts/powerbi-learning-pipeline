@@ -25,6 +25,9 @@ Add a **Line chart**. Drag **Date** onto the **X-axis** and **Sales** onto the *
 
 You'll only see years at first. At the top of the visual, click the **forked arrow** (*Expand all down one level in the hierarchy*) twice: Year → Quarter → Month. Now you've got a line that moves month by month.
 
+🤔 **Why a line chart?** The question is *"how did it change over time?"*. Time flows left to right, and a line joins the months like a string through beads, so the climbs and dips pop out.
+{ .qm-why }
+
 **Gotcha:** a date is secretly a *hierarchy*: Year, Quarter, Month, Day. It's Google Maps for time. Start at the country, zoom into the city, then the street.
 { .qm-aha }
 </div>
@@ -64,6 +67,9 @@ Click an empty spot and add a **Line and clustered column chart**. Drag:
 - **Date** onto the **X-axis** (then use the forked arrow again until you see months)
 - **Total Sales** onto **Column y-axis**
 - **Profit Margin %** onto **Line y-axis**
+
+🤔 **Why a combo chart?** We want two numbers in one picture that live on very different scales: sales in millions, margin in percent. On one ruler the percent line would be a flat worm on the floor. A combo gives each its own ruler.
+{ .qm-why }
 
 **Gotcha:** two questions, one chart. The columns say *how much did we sell?* The line says *how much of each rupee did we keep?* It has two rulers, one on each side, so a big number and a percentage can share a picture without one squashing the other.
 { .qm-aha }

@@ -27,6 +27,9 @@ On the report page, click an empty spot and pick the **Matrix** visual (it looks
 - **Country** into **Columns**
 - **Profit** into **Values**
 
+🤔 **Why a Matrix?** We want *two* "by whats" at once: product **and** country. A bar chart can only line up one. A grid gives every pair its own box, like cinema seats: row letter plus seat number.
+{ .qm-why }
+
 **Gotcha:** a matrix is a bar chart's nerdy cousin. Instead of one "by what", it answers *two at once*: profit by product **and** by country. Like a times table, but for money.
 { .qm-aha }
 </div>
@@ -37,6 +40,9 @@ On the report page, click an empty spot and pick the **Matrix** visual (it looks
 ### <span class="qm-num">2</span> Turn on the heat map
 
 In the **Values** box, click the little **⌄ arrow** next to **Sum of Profit** → **Conditional formatting** → **Background color**. Leave **Format style** on **Gradient** and click **OK**.
+
+🤔 **Why colour it?** A grid of 30 numbers is homework. Colour turns it into a weather map: the hot spots jump out before you read a single number.
+{ .qm-why }
 
 **Gotcha:** this is *conditional formatting*: the colour depends on the number. Your eyes find the darkest box in half a second. Reading 50 numbers one by one would take, well, homework time.
 { .qm-aha }

@@ -44,6 +44,9 @@ Click the **table icon** on the left edge (Table view) and scroll around.
 
 Back on the report page (the bar-chart icon on the left), pick the **Card** visual and drag **Sales** into it.
 
+🤔 **Why a Card?** The question is *"how much in total?"*. One question, one number. A whole chart for one number would be a full orchestra playing a single note.
+{ .qm-why }
+
 **Gotcha:** you never said "add it all up". Power BI did. That's *aggregation*: 700 piggy banks emptied into one big jar. It's most of what dashboards do.
 { .qm-aha }
 </div>
@@ -54,6 +57,9 @@ Back on the report page (the bar-chart icon on the left), pick the **Card** visu
 ### <span class="qm-num">4</span> Make a Bar chart
 
 Click an empty spot on the page, add a **bar chart**, put **Country** on the axis and **Sales** as the value.
+
+🤔 **Why a bar chart?** We're comparing countries against each other. Eyes are brilliant at comparing lengths lined up side by side, like kids standing in a row for a height check. Sideways bars also leave room for long names.
+{ .qm-why }
 
 **Gotcha:** every chart is a *category* (by what?) plus a *number* (how much?). "Sales by Country" is the whole recipe. Ice cream sold *by flavour*. Goals scored *by player*. Same trick.
 { .qm-aha }
@@ -79,6 +85,10 @@ Finished in 10 minutes? Show-off. Here's more.
 
 Add a **line chart** with **Month Name** on the axis and **Sales** as the value. Now look at the month order. Something's off. 👀
 
+🤔 **Why a line chart?** Months happen one after another. A line joins them like a string through beads, so you see the ups and downs over time at a glance. Bars would work too, but a line *feels* like time moving.
+{ .qm-why }
+
+
 ??? tip "Spoiler: how to fix it"
     Power BI sorts words alphabetically, so April comes first. It's lining kids up by first name instead of by birthday.
     Fix: go to **Table view**, click the **Month Name** column, then **Column tools → Sort by column → Month Number**. Back on the chart, click the **⋯** on the visual and sort by **Month Name**, ascending.
@@ -90,6 +100,10 @@ Add a **line chart** with **Month Name** on the axis and **Sales** as the value.
 Add a **Slicer** visual and drag **Segment** into it. Click *Government*, then *Small Business*.
 
 A slicer is a TV remote for your whole page: one button, every visual changes channel.
+
+🤔 **Why a slicer?** It isn't a chart, it's a filter button. Use one when people want to ask the same page different questions, like *"now show me just Government"*.
+{ .qm-why }
+
 </div>
 
 <div class="qm-step qm-side" data-id="w1-b3" markdown>
