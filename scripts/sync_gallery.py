@@ -19,6 +19,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -45,20 +46,45 @@ HINTS = {
 }
 
 
-def http_get(url, token=None):
+def _retry_after(e, body):
+    """Seconds Discord asks us to wait after a 429 (from the JSON body, else the header)."""
+    try:
+        return float(json.loads(body).get("retry_after"))
+    except (ValueError, TypeError, AttributeError):
+        pass
+    try:
+        return float(e.headers.get("Retry-After"))
+    except (TypeError, ValueError):
+        return 5.0
+
+
+def http_get(url, token=None, tries=6):
     headers = {"User-Agent": UA}
     if token:
         headers["Authorization"] = "Bot " + token
-    req = urllib.request.Request(url, headers=headers)
-    try:
-        with urllib.request.urlopen(req, timeout=60) as r:
-            return r.read()
-    except urllib.error.HTTPError as e:
-        if not token:
-            raise
-        body = e.read().decode("utf-8", "replace")[:300]
-        path = url.split("/api/v10", 1)[-1].split("?")[0]
-        sys.exit(f"Discord said {e.code} for {path}: {body}\nHint: {HINTS.get(e.code, 'see the message above.')}")
+    for attempt in range(tries):
+        req = urllib.request.Request(url, headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                data = r.read()
+                # Out of calls for this route? Wait for the bucket to refill before the next one.
+                if token and r.headers.get("X-RateLimit-Remaining") == "0":
+                    try:
+                        time.sleep(min(float(r.headers.get("X-RateLimit-Reset-After") or 0), 30))
+                    except ValueError:
+                        pass
+                return data
+        except urllib.error.HTTPError as e:
+            if not token:
+                raise
+            body = e.read().decode("utf-8", "replace")[:300]
+            if e.code == 429 and attempt < tries - 1:
+                wait = min(_retry_after(e, body), 60) + 0.5
+                print(f"Discord rate limit, waiting {wait:.1f}s and trying again", file=sys.stderr)
+                time.sleep(wait)
+                continue
+            path = url.split("/api/v10", 1)[-1].split("?")[0]
+            sys.exit(f"Discord said {e.code} for {path}: {body}\nHint: {HINTS.get(e.code, 'see the message above.')}")
 
 
 def fetch_messages(token, channel):
