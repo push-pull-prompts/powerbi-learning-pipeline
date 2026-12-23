@@ -125,7 +125,7 @@ Select the donut → **Format** tab on the ribbon → **Edit interactions**. Lit
 <div class="qm-step qm-side" data-id="t4-b3" markdown>
 ### Secret extra info on hover
 
-Select the treemap and drag **Units Sold** into its **Tooltips** box. Now hover over a product. Bonus info, zero extra clutter. A pop-up fun fact, like the back of a trading card. 🃏
+Select the treemap. In the **Visualizations** pane, under the boxes you've been filling (Category, Values), there's one more box called **Tooltips**. Scroll down a little if you can't see it. Drag **Units Sold** into it. Now hover your mouse over a product in the treemap. Bonus info, zero extra clutter. A pop-up fun fact, like the back of a trading card. 🃏
 
 🤔 **Why a tooltip and not another chart?** Units Sold is a "nice to know", not the main question. Hiding it in the hover keeps the page clean and still lets curious people dig.
 { .qm-why }
