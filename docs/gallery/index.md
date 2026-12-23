@@ -7,6 +7,14 @@ within about an hour.
 
 Messy first tries welcome. Progress beats pretty.
 
+## Task 4 · The pizza party
+
+<p class="qm-gallery-count">🏆 1 dashboard posted</p>
+
+<div class="qm-gallery">
+<figure><a href="images/1584733491810017311_0.png" target="_blank" rel="noopener"><img src="images/1584733491810017311_0.png" alt="Dashboard by GiovanniEVC" loading="lazy"></a><figcaption><strong>GiovanniEVC</strong> · 22 Dec</figcaption></figure>
+</div>
+
 ## Task 3 · The time traveller
 
 <p class="qm-gallery-count">🏆 2 dashboards posted</p>
