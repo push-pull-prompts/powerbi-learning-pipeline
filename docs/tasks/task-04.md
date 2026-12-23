@@ -103,11 +103,14 @@ Write all three down. That's your submission line.
 <div class="qm-step qm-side" data-id="t4-b1" markdown>
 ### The pie that should never exist
 
-Make a **Pie chart** with **Month Name** in Legend and **Sales** in Values. Twelve skinny slices. Now try to say which month was 3rd best. 😵
+Make a **Pie chart** with **Month Name** in Legend and **Sales** in Values. Twelve skinny slices. Power BI is sneaky here: it sorts the slices biggest first and writes the numbers on them, so it *looks* readable. Now do two things:
 
-Then, with the pie selected, click **Clustered column chart** in the Visualizations pane to switch it. Same data. Is it easier now?
+1. Turn the labels off: **Format visual → Visual → Detail labels → Off**. Which is bigger, **March** or **August**? No peeking at the legend numbers. 😵
+2. Turn the labels back on. Did sales go **up or down from January to June**? The months are scrambled by size, so you have to hunt for each one around the circle.
 
-🤔 **Why does the pie fail?** Pies only work with a few slices of one whole. Twelve months aren't really "parts of a pizza" anyway, they're steps in time. Columns (or a line, from Task 3) let you compare heights in a row, which eyes do far better than comparing angles.
+Then, with the pie selected, click **Clustered column chart** in the Visualizations pane to switch it. Same data. Are both questions easier now?
+
+🤔 **Why does the pie fail?** Pies only work with a few slices of one whole. Without the labels, two thin slices of almost the same size are a coin toss: the pie was only readable because the numbers did the work. And months aren't really "parts of a pizza", they're steps in time, so sorting them by size breaks their order. Columns (or a line, from Task 3) keep January to December in a row and let you compare heights, which eyes do far better than comparing angles.
 { .qm-why }
 </div>
 
