@@ -96,7 +96,7 @@ Write both down. That's your submission line.
 <div class="qm-step qm-side" data-id="t5-b1" markdown>
 ### Draw the trend line
 
-Select the scatter chart and open the **Analytics** pane (the magnifying glass next to the paintbrush). Turn on **Trend line**. Does it slope **down** to the right?
+First drag **Units Sold** back out of the **Size** box: Power BI hides the trend line while the dots are bubbles. Then select the scatter chart, open the **Analytics** pane (the magnifying glass next to the paintbrush), scroll to the bottom and turn on **Trend line**. Does it slope **down** to the right? You can put Units Sold back into Size afterwards, but the trend line will vanish again.
 
 🤔 **Why a trend line?** With dots scattered about, your eyes can argue with themselves. The trend line is the referee: it draws the one straight line that best follows all the dots, so "uphill or downhill?" has a clear answer.
 { .qm-why }
