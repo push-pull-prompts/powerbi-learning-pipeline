@@ -7,6 +7,16 @@ within about an hour.
 
 Messy first tries welcome. Progress beats pretty.
 
+## Task 5 · The discount trap
+
+<p class="qm-gallery-count">🏆 3 dashboards posted</p>
+
+<div class="qm-gallery">
+<figure><a href="images/1586959443956994168_0.jpg" target="_blank" rel="noopener"><img src="images/1586959443956994168_0.jpg" alt="Dashboard by KAC Karl Albert Czymoch" loading="lazy"></a><figcaption><strong>KAC Karl Albert Czymoch</strong> · 28 Dec</figcaption></figure>
+<figure><a href="images/1587134059111391315_0.png" target="_blank" rel="noopener"><img src="images/1587134059111391315_0.png" alt="Dashboard by Dwight_schrute" loading="lazy"></a><figcaption><strong>Dwight_schrute</strong> · 28 Dec<span>Task-5 Completed</span></figcaption></figure>
+<figure><a href="images/1587629271319453917_0.png" target="_blank" rel="noopener"><img src="images/1587629271319453917_0.png" alt="Dashboard by GiovanniEVC" loading="lazy"></a><figcaption><strong>GiovanniEVC</strong> · 30 Dec<span>Task 5 ...</span></figcaption></figure>
+</div>
+
 ## Task 4 · The pizza party
 
 <p class="qm-gallery-count">🏆 1 dashboard posted</p>
