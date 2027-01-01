@@ -38,7 +38,6 @@ theme:
 nav:
   - Home: index.md
   - Start here: start-here.md
-  - "🗺️ The road ahead": road-ahead.md
   - Tasks:
       - tasks/index.md
       - "Task 1 · Your first report": tasks/task-01.md
@@ -46,6 +45,7 @@ nav:
       - "Task 3 · The time traveller": tasks/task-03.md
       - "Task 4 · The pizza party": tasks/task-04.md
       - "Task 5 · The discount trap": tasks/task-05.md
+      - "Task 6 · The kitchen sink": tasks/task-06.md
   - Dashboard gallery: gallery/index.md
 
 markdown_extensions:

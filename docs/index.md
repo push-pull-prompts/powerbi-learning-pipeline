@@ -21,8 +21,6 @@ Think of Power BI like a **LEGO set for numbers**. The data is the box of bricks
 
 Missed one? Old tasks stay in the [task archive](tasks/index.md) forever. Great for practice, but XP only counts before the deadline.
 
-Wondering where this is all heading? See [the road ahead](road-ahead.md).
-
 ## How a task works
 
 | Day | What happens |

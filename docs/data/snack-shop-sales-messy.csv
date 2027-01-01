@@ -1,0 +1,58 @@
+﻿Snack Shop sales export,,,,,
+Exported by: till machine 2 (do not edit),,,,,
+Order ID,Order Date,City,Product,Qty,Amount
+SS-1001,01-10-2026,mumbai,Pani Puri - Large,1,₹80
+SS-1002,16-10-2026,CHENNAI  ,Masala Chai - Small,5,₹75
+SS-1003,19-12-2026,PUNE,Cold Coffee - Small,4,₹240
+SS-1004,11-10-2026,chennai,Cold Coffee - Small,7,₹420
+SS-1005,25-10-2026,PUNE,Masala Chai - Large,2,₹60
+SS-1006,27-12-2026,chennai,Samosa - Small,4,₹80
+SS-1006,27-12-2026,chennai,Samosa - Small,4,₹80
+SS-1007,08-12-2026, pune,Vada Pav - Small,6,₹150
+SS-1008,17-12-2026,CHENNAI  ,Masala Chai - Small,2,₹30
+SS-1009,24-10-2026, Delhi,Samosa - Large,5,₹200
+SS-1010,27-12-2026,PUNE,Vada Pav - Small,4,₹100
+SS-1011,21-11-2026,MUMBAI ,Vada Pav - Small,1,₹25
+,,,,,
+SS-1012,05-12-2026,chennai,Pani Puri - Large,5,₹400
+SS-1013,04-11-2026,  mumbai,Vada Pav - Large,7,₹350
+SS-1014,26-11-2026,Mumbai,Cold Coffee - Large,8,₹960
+SS-1015,03-10-2026,PUNE,Pani Puri - Large,7,₹560
+SS-1016,01-10-2026,CHENNAI  ,Pani Puri - Large,3,₹240
+SS-1017,09-12-2026,mumbai,Masala Chai - Large,4,₹120
+SS-1017,09-12-2026,mumbai,Masala Chai - Large,4,₹120
+SS-1018,14-12-2026,chennai,Cold Coffee - Large,7,₹840
+SS-1019,16-10-2026,CHENNAI  ,Cold Coffee - Large,8,₹960
+SS-1020,11-11-2026,PUNE,Pani Puri - Large,8,₹640
+SS-1021,11-12-2026, Delhi,Cold Coffee - Large,5,₹600
+SS-1022,20-11-2026,Pune,Vada Pav - Large,1,₹50
+SS-1023,12-11-2026,Delhi,Samosa - Small,6,₹120
+,,,,,
+SS-1024,14-12-2026, Delhi,Vada Pav - Large,1,₹50
+SS-1025,12-11-2026,  mumbai,Pani Puri - Small,2,₹80
+SS-1026,02-12-2026,Delhi,Cold Coffee - Large,3,₹360
+SS-1027,24-10-2026,Mumbai,Samosa - Large,8,₹320
+SS-1028,20-12-2026,DELHI,Cold Coffee - Small,3,₹180
+SS-1029,27-10-2026, pune,Pani Puri - Small,3,₹120
+SS-1029,27-10-2026, pune,Pani Puri - Small,3,₹120
+SS-1030,16-12-2026,PUNE,Pani Puri - Large,5,₹400
+SS-1031,12-10-2026,Mumbai,Masala Chai - Large,5,₹150
+SS-1032,14-11-2026,chennai,Masala Chai - Large,8,₹240
+SS-1033,18-12-2026,Mumbai,Samosa - Small,4,₹80
+SS-1034,02-12-2026,delhi ,Masala Chai - Large,1,₹30
+SS-1035,24-12-2026,Pune,Masala Chai - Small,3,₹45
+,,,,,
+SS-1036,24-11-2026,PUNE,Cold Coffee - Small,8,₹480
+SS-1037,17-10-2026,  mumbai,Vada Pav - Small,6,₹150
+SS-1038,17-12-2026, Delhi,Vada Pav - Large,3,₹150
+SS-1039,23-10-2026,DELHI,Vada Pav - Small,7,₹175
+SS-1040,07-11-2026, Delhi,Cold Coffee - Small,7,₹420
+SS-1041,23-10-2026,PUNE,Samosa - Large,3,₹120
+SS-1042,06-12-2026,CHENNAI  ,Masala Chai - Small,3,₹45
+SS-1043,01-10-2026, Delhi,Pani Puri - Small,1,₹40
+SS-1044,20-10-2026,Mumbai,Samosa - Small,6,₹120
+SS-1045,03-11-2026,Delhi,Pani Puri - Small,5,₹200
+SS-1046,04-12-2026,  mumbai,Vada Pav - Large,2,₹100
+SS-1047,09-11-2026,  mumbai,Samosa - Large,5,₹200
+SS-1048,19-10-2026,DELHI,Cold Coffee - Small,5,₹300
+TOTAL,,,,,"₹11,855"
