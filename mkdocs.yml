@@ -38,6 +38,7 @@ theme:
 nav:
   - Home: index.md
   - Start here: start-here.md
+  - "🗺️ The road ahead": road-ahead.md
   - Tasks:
       - tasks/index.md
       - "Task 1 · Your first report": tasks/task-01.md
